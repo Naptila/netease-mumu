@@ -6,6 +6,7 @@ import de.robv.android.xposed.IXposedHookLoadPackage
 import de.robv.android.xposed.IXposedHookZygoteInit
 import de.robv.android.xposed.callbacks.XC_LoadPackage.LoadPackageParam
 import me.naptila.neteasemumu.hook.hooks.ChannelHook
+import me.naptila.neteasemumu.hook.hooks.JsonHook
 import me.naptila.neteasemumu.hook.hooks.SystemHook
 
 class XposedInit : IXposedHookLoadPackage, IXposedHookZygoteInit {
@@ -18,8 +19,9 @@ class XposedInit : IXposedHookLoadPackage, IXposedHookZygoteInit {
         if (lpparam.appInfo == null)
             return
 
-        SystemHook.hook(lpparam.classLoader)
-        ChannelHook.hook(lpparam.classLoader)
+        SystemHook.hook(lpparam)
+        ChannelHook.hook(lpparam)
+        JsonHook.hook(lpparam)
     }
 
     companion object {

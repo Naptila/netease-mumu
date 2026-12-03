@@ -1,5 +1,6 @@
 package me.naptila.neteasemumu.hook.hooks
 
+import de.robv.android.xposed.callbacks.XC_LoadPackage.LoadPackageParam
 import me.naptila.neteasemumu.hook.Hook
 import me.naptila.neteasemumu.hook.builder.hook
 import me.naptila.neteasemumu.hook.builder.method
@@ -10,8 +11,8 @@ import org.json.JSONArray
  * 老HOOK方案
  */
 object JsonHook : Hook() {
-    override fun hook(classLoader: ClassLoader) {
-        "org.json.JSONObject".toClass(classLoader).apply {
+    override fun hook(lpparam: LoadPackageParam) {
+        "org.json.JSONObject".toClass(lpparam.classLoader).apply {
             method(
                 "optBoolean",
                 String::class.java,

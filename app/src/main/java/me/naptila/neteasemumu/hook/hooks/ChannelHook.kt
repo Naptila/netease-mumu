@@ -1,25 +1,37 @@
 package me.naptila.neteasemumu.hook.hooks
 
 import de.robv.android.xposed.XC_MethodHook
+import de.robv.android.xposed.callbacks.XC_LoadPackage.LoadPackageParam
 import me.naptila.neteasemumu.hook.Hook
 import me.naptila.neteasemumu.hook.builder.hook
 import me.naptila.neteasemumu.hook.builder.method
 import java.io.File
 
 /**
- * 如果是MuMu模拟器下载的包不需要此Hook，MuMu模拟器下载的包里面以及包含了渠道的签名块了。
+ * MuMu 下载的 APK 已带有渠道签名块，可直接使用包内渠道。
  */
 object ChannelHook : Hook() {
-    private const val CHANNEL = "netease.mumu2_free_dev"
+    // 光遇、猫和老鼠，以及尚未单独适配的游戏。
+    private const val DEFAULT_CHANNEL = "netease.mumu2_free_dev"
+    private const val CPS_CHANNEL = "netease.wyzymnqsd_cps_dev"
+    private val cpsPackages = setOf("com.netease.dwrg", "com.netease.mrzh")
     private const val APK_CHANNELING_CLASS = "com.netease.ntunisdk.base.utils.cps.ApkChanneling"
     private const val SDK_CLASS_PREFIX = "com.netease.ntunisdk.Sdk"
 
+    @Volatile
+    private var channel = DEFAULT_CHANNEL
     private var installed = false
 
     @Synchronized
-    override fun hook(classLoader: ClassLoader) {
+    override fun hook(lpparam: LoadPackageParam) {
         if (installed) return
 
+        val packageName = lpparam.packageName
+        channel = if (cpsPackages.any { packageName == it || packageName.startsWith("$it.") }) {
+            CPS_CHANNEL
+        } else {
+            DEFAULT_CHANNEL
+        }
         val registrations = ArrayList<XC_MethodHook.Unhook>()
 
         try {
@@ -70,9 +82,9 @@ object ChannelHook : Hook() {
 
     @JvmStatic
     @Suppress("UNUSED_PARAMETER")
-    fun getChannel(apk: File?): String = CHANNEL
+    fun getChannel(apk: File?): String = channel
 
     @JvmStatic
     @Suppress("UNUSED_PARAMETER")
-    fun getCustomCpsChannel(arguments: Array<Any?>?): String = CHANNEL
+    fun getCustomCpsChannel(arguments: Array<Any?>?): String = channel
 }

@@ -7,7 +7,15 @@
 | 功能 | 当前实现 |
 | --- | --- |
 | MuMu 设备标识 | [SystemHook](app/src/main/java/me/naptila/neteasemumu/hook/hooks/SystemHook.kt) 拦截 `SystemProperties.get(String, String)` 对 `ro.build.id` 的读取，返回 `V417IR`。 |
-| MuMu 渠道 | [ChannelHook](app/src/main/java/me/naptila/neteasemumu/hook/hooks/ChannelHook.kt) 在反射查找阶段返回模块内的代理方法，将渠道设为 `netease.mumu2_free_dev`。 |
+| MuMu 渠道 | [ChannelHook](app/src/main/java/me/naptila/neteasemumu/hook/hooks/ChannelHook.kt) 在反射查找阶段返回模块内的代理方法，按游戏包名选择下表中的渠道（可触发扫码登录）。 |
+| 平台选择兜底 | [JsonHook](app/src/main/java/me/naptila/neteasemumu/hook/hooks/JsonHook.kt)（原来1.2老模块的实现） 与渠道代理一起加载。游戏调用 `JSONObject.optBoolean("select_platform", …)` 时固定返回 `true`，调用 `optJSONArray("select_platforms")` 时固定返回 `[1, 2, 8]`。 |
+
+| 游戏 | ChannelHook 返回的渠道 |
+| --- | --- |
+| 光遇、猫和老鼠 | `netease.mumu2_free_dev` |
+| 第五人格（`com.netease.dwrg`）、明日之后（`com.netease.mrzh`） | `netease.wyzymnqsd_cps_dev` |
+
+第五人格和明日之后按上述包名及其以点分隔的后缀匹配。其他包名沿用默认值 `netease.mumu2_free_dev`。
 
 渠道代理匹配以下方法的反射查找：
 
