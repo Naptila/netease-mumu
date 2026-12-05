@@ -14,6 +14,7 @@ object ChannelHook : Hook() {
     // 光遇、猫和老鼠，以及尚未单独适配的游戏。
     private const val DEFAULT_CHANNEL = "netease.mumu2_free_dev"
     private const val CPS_CHANNEL = "netease.wyzymnqsd_cps_dev"
+    private const val ONMYOJI_CHANNEL = "netease.mumumnqmacos_cps_dev"
     private val cpsPackages = setOf("com.netease.dwrg", "com.netease.mrzh")
     private const val APK_CHANNELING_CLASS = "com.netease.ntunisdk.base.utils.cps.ApkChanneling"
     private const val SDK_CLASS_PREFIX = "com.netease.ntunisdk.Sdk"
@@ -27,10 +28,10 @@ object ChannelHook : Hook() {
         if (installed) return
 
         val packageName = lpparam.packageName
-        channel = if (cpsPackages.any { packageName == it || packageName.startsWith("$it.") }) {
-            CPS_CHANNEL
-        } else {
-            DEFAULT_CHANNEL
+        channel = when {
+            packageName.startsWith("com.netease.onmyoji") -> ONMYOJI_CHANNEL
+            cpsPackages.any { packageName == it || packageName.startsWith("$it.") } -> CPS_CHANNEL
+            else -> DEFAULT_CHANNEL
         }
         val registrations = ArrayList<XC_MethodHook.Unhook>()
 

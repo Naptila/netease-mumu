@@ -14,8 +14,9 @@
 | --- | --- |
 | 光遇、猫和老鼠 | `netease.mumu2_free_dev` |
 | 第五人格（`com.netease.dwrg`）、明日之后（`com.netease.mrzh`） | `netease.wyzymnqsd_cps_dev` |
+| 阴阳师（`com.netease.onmyoji`） | `netease.mumumnqmacos_cps_dev` |
 
-第五人格和明日之后按上述包名及其以点分隔的后缀匹配。其他包名沿用默认值 `netease.mumu2_free_dev`。
+第五人格和明日之后按上述包名及其以点分隔的后缀匹配。阴阳师匹配所有以 `com.netease.onmyoji` 开头的包名。其他包名沿用默认值 `netease.mumu2_free_dev`。
 
 渠道代理匹配以下方法的反射查找：
 

@@ -23,8 +23,8 @@ android {
         applicationId = "me.naptila.neteasemumu"
         minSdk = 28
         targetSdk = 37
-        versionCode = providers.gradleProperty("releaseVersionCode").map { it.toInt() }.orElse(5).get()
-        versionName = providers.gradleProperty("releaseVersionName").orElse("1.0.2").get()
+        versionCode = providers.gradleProperty("releaseVersionCode").map { it.toInt() }.orElse(6).get()
+        versionName = providers.gradleProperty("releaseVersionName").orElse("1.0.3").get()
     }
 
     signingConfigs {
